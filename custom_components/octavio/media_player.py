@@ -24,8 +24,6 @@ BASE_FEATURES = (
     | MediaPlayerEntityFeature.VOLUME_SET
     | MediaPlayerEntityFeature.VOLUME_STEP
     | MediaPlayerEntityFeature.VOLUME_MUTE
-    | MediaPlayerEntityFeature.SELECT_SOURCE
-    | MediaPlayerEntityFeature.SELECT_SOUND_MODE
 )
 TRANSPORT_FEATURES = (
     MediaPlayerEntityFeature.PLAY
@@ -55,10 +53,16 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
 
     @property
     def supported_features(self) -> MediaPlayerEntityFeature:
-        # Transport only applies to streaming; the device refuses it on inputs.
-        if self._state.get("source") == SOURCE_STREAM:
-            return BASE_FEATURES | TRANSPORT_FEATURES
-        return BASE_FEATURES
+        features = BASE_FEATURES
+        # Inputs and presets exist on the Bridge only.
+        if self.coordinator.has_key("source"):
+            features |= MediaPlayerEntityFeature.SELECT_SOURCE
+        if self.coordinator.has_key("preset"):
+            features |= MediaPlayerEntityFeature.SELECT_SOUND_MODE
+        # Transport only applies to streaming; the Bridge refuses it on inputs.
+        if self._state.get("source", SOURCE_STREAM) == SOURCE_STREAM:
+            features |= TRANSPORT_FEATURES
+        return features
 
     @property
     def state(self) -> MediaPlayerState | None:
@@ -92,6 +96,8 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
     @property
     def source(self) -> str | None:
         source = self._state.get("source")
+        if source is None:
+            return None
         if source == SOURCE_STREAM:
             return STREAM_NAME
         return self._sources.get(source, source)
@@ -105,7 +111,9 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
     # Sound modes: the three presets, under the names given in the app.
 
     @property
-    def sound_mode_list(self) -> list[str]:
+    def sound_mode_list(self) -> list[str] | None:
+        if not self.coordinator.has_key("preset"):
+            return None
         return [self.coordinator.preset_name(p) for p in PRESET_IDS]
 
     @property
@@ -140,7 +148,7 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
     @property
     def app_name(self) -> str | None:
         # On a physical input the service is the input itself, already in `source`.
-        if self._state.get("source") != SOURCE_STREAM:
+        if self._state.get("source", SOURCE_STREAM) != SOURCE_STREAM:
             return None
         return self._state.get("media_service")
 

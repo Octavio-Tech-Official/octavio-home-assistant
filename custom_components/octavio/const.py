@@ -3,6 +3,9 @@
 DOMAIN = "octavio"
 
 DEFAULT_PORT = 8091
+
+# Products served by the device service (info "model", mDNS TXT "model").
+MODELS = {"bridge": "Bridge", "streamg2": "StreamG2"}
 CONF_TOKEN = "token"
 
 # Info (names, icons) is re-read this often: the user can rename presets in the app.

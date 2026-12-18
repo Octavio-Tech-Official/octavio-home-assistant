@@ -3,8 +3,8 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Octavio Bridge",
-        "description": "IP address of the Bridge. The token is only needed if the installer enabled one.",
+        "title": "Octavio",
+        "description": "IP address of the product (Bridge or StreamG2). The token is only needed if the installer enabled one.",
         "data": {
           "host": "IP address",
           "port": "Port",
@@ -12,26 +12,26 @@
         }
       },
       "discovery_confirm": {
-        "title": "Octavio Bridge",
+        "title": "Octavio",
         "description": "Add {name} to Home Assistant? Enter the token only if the installer enabled one.",
         "data": {
           "token": "Token (optional)"
         }
       },
       "reauth_confirm": {
-        "title": "Octavio Bridge",
-        "description": "The token of this Bridge has changed. Enter the new one.",
+        "title": "Octavio",
+        "description": "The token of this product has changed. Enter the new one.",
         "data": {
           "token": "Token (optional)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Cannot reach the Bridge. Check the address and that the Bridge is on the network.",
+      "cannot_connect": "Cannot reach the product. Check the address and that it is on the network.",
       "invalid_auth": "Wrong token."
     },
     "abort": {
-      "already_configured": "This Bridge is already set up.",
+      "already_configured": "This product is already set up.",
       "reauth_successful": "Token updated.",
       "not_supported": "This product is not supported."
     }

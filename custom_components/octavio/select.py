@@ -37,7 +37,9 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data.coordinator
-    entities: list[SelectEntity] = [OctavioPresetSelect(coordinator, "preset")]
+    entities: list[SelectEntity] = []
+    if coordinator.has_key("preset"):
+        entities.append(OctavioPresetSelect(coordinator, "preset"))
     keys = ["boot_preset"] + [f"auto_preset_{s}" for s in AUTO_PRESET_SOURCES]
     entities += [
         OctavioPresetSetting(coordinator, key) for key in keys if coordinator.has_key(key)

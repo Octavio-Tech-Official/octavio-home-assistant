@@ -13,7 +13,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import OctavioAuthError, OctavioClient, OctavioError
-from .const import CONF_TOKEN, DEFAULT_PORT, DOMAIN
+from .const import CONF_TOKEN, DEFAULT_PORT, DOMAIN, MODELS
 
 
 def device_id(info: dict[str, Any]) -> str | None:
@@ -73,7 +73,7 @@ class OctavioConfigFlow(ConfigFlow, domain=DOMAIN):
         self, discovery_info: ZeroconfServiceInfo
     ) -> ConfigFlowResult:
         props = discovery_info.properties
-        if props.get("model") != "bridge":
+        if props.get("model") not in MODELS:
             return self.async_abort(reason="not_supported")
         self._host = discovery_info.host
         await self.async_set_unique_id(props.get("id"))
@@ -133,4 +133,5 @@ class OctavioConfigFlow(ConfigFlow, domain=DOMAIN):
         data = {CONF_HOST: host, CONF_PORT: port}
         if token:
             data[CONF_TOKEN] = token
-        return self.async_create_entry(title=info.get("name") or "Octavio Bridge", data=data)
+        model = MODELS.get(info.get("model", ""), "Bridge")
+        return self.async_create_entry(title=info.get("name") or f"Octavio {model}", data=data)

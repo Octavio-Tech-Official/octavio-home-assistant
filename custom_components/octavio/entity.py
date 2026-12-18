@@ -7,7 +7,7 @@ from typing import Any
 from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, MODELS
 from .coordinator import OctavioCoordinator
 
 
@@ -29,8 +29,8 @@ class OctavioEntity(CoordinatorEntity[OctavioCoordinator]):
             identifiers={(DOMAIN, device_id)},
             connections=connections,
             manufacturer="Octavio",
-            model="Bridge",
-            name=info.get("name") or "Octavio Bridge",
+            model=MODELS.get(info.get("model", ""), "Bridge"),
+            name=info.get("name") or "Octavio",
             serial_number=info.get("serial"),
             sw_version=info.get("firmware"),
         )

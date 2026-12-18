@@ -3,8 +3,8 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "Octavio Bridge",
-        "description": "Adresse IP du Bridge. Le jeton n'est nécessaire que si l'installateur en a activé un.",
+        "title": "Octavio",
+        "description": "Adresse IP du produit (Bridge ou StreamG2). Le jeton n'est nécessaire que si l'installateur en a activé un.",
         "data": {
           "host": "Adresse IP",
           "port": "Port",
@@ -12,26 +12,26 @@
         }
       },
       "discovery_confirm": {
-        "title": "Octavio Bridge",
+        "title": "Octavio",
         "description": "Ajouter {name} à Home Assistant ? Saisissez le jeton seulement si l'installateur en a activé un.",
         "data": {
           "token": "Jeton (facultatif)"
         }
       },
       "reauth_confirm": {
-        "title": "Octavio Bridge",
-        "description": "Le jeton de ce Bridge a changé. Saisissez le nouveau.",
+        "title": "Octavio",
+        "description": "Le jeton de ce produit a changé. Saisissez le nouveau.",
         "data": {
           "token": "Jeton (facultatif)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Impossible de joindre le Bridge. Vérifiez l'adresse et que le Bridge est bien sur le réseau.",
+      "cannot_connect": "Impossible de joindre le produit. Vérifiez l'adresse et qu'il est bien sur le réseau.",
       "invalid_auth": "Jeton incorrect."
     },
     "abort": {
-      "already_configured": "Ce Bridge est déjà configuré.",
+      "already_configured": "Ce produit est déjà configuré.",
       "reauth_successful": "Jeton mis à jour.",
       "not_supported": "Ce produit n'est pas pris en charge."
     }

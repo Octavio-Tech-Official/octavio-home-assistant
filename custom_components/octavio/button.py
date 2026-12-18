@@ -17,7 +17,8 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data.coordinator
-    async_add_entities(OctavioPresetButton(coordinator, p) for p in PRESET_IDS)
+    if coordinator.has_key("preset"):
+        async_add_entities(OctavioPresetButton(coordinator, p) for p in PRESET_IDS)
 
 
 class OctavioPresetButton(OctavioEntity, ButtonEntity):
