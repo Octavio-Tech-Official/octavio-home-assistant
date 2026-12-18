@@ -1,0 +1,100 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Octavio Bridge",
+        "description": "IP address of the Bridge. The token is only needed if the installer enabled one.",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "token": "Token (optional)"
+        }
+      },
+      "discovery_confirm": {
+        "title": "Octavio Bridge",
+        "description": "Add {name} to Home Assistant? Enter the token only if the installer enabled one.",
+        "data": {
+          "token": "Token (optional)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Octavio Bridge",
+        "description": "The token of this Bridge has changed. Enter the new one.",
+        "data": {
+          "token": "Token (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the Bridge. Check the address and that the Bridge is on the network.",
+      "invalid_auth": "Wrong token."
+    },
+    "abort": {
+      "already_configured": "This Bridge is already set up.",
+      "reauth_successful": "Token updated.",
+      "not_supported": "This product is not supported."
+    }
+  },
+  "entity": {
+    "switch": {
+      "spatial": {
+        "name": "Spatial mode"
+      },
+      "night": {
+        "name": "Night mode"
+      },
+      "loudness": {
+        "name": "Loudness"
+      },
+      "room_eq": {
+        "name": "Room calibration"
+      },
+      "power_on_volume_last": {
+        "name": "Keep previous volume"
+      }
+    },
+    "number": {
+      "max_volume": {
+        "name": "Maximum volume"
+      },
+      "power_on_volume": {
+        "name": "Volume on startup"
+      }
+    },
+    "sensor": {
+      "input_format": {
+        "name": "Optical input format",
+        "state": {
+          "none": "No signal",
+          "pcm": "PCM",
+          "ac3": "AC-3 multichannel",
+          "ac3_stereo": "AC-3 stereo"
+        }
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      },
+      "boot_preset": {
+        "name": "Preset at startup"
+      },
+      "auto_preset_spdif": {
+        "name": "Preset for Optical"
+      },
+      "auto_preset_aux1": {
+        "name": "Preset for RCA 1"
+      },
+      "auto_preset_aux2": {
+        "name": "Preset for RCA 2"
+      },
+      "auto_preset_usbc": {
+        "name": "Preset for USB-C"
+      },
+      "auto_preset_stream": {
+        "name": "Preset for Streaming"
+      }
+    }
+  }
+}

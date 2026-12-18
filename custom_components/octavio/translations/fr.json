@@ -1,0 +1,100 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Octavio Bridge",
+        "description": "Adresse IP du Bridge. Le jeton n'est nécessaire que si l'installateur en a activé un.",
+        "data": {
+          "host": "Adresse IP",
+          "port": "Port",
+          "token": "Jeton (facultatif)"
+        }
+      },
+      "discovery_confirm": {
+        "title": "Octavio Bridge",
+        "description": "Ajouter {name} à Home Assistant ? Saisissez le jeton seulement si l'installateur en a activé un.",
+        "data": {
+          "token": "Jeton (facultatif)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Octavio Bridge",
+        "description": "Le jeton de ce Bridge a changé. Saisissez le nouveau.",
+        "data": {
+          "token": "Jeton (facultatif)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre le Bridge. Vérifiez l'adresse et que le Bridge est bien sur le réseau.",
+      "invalid_auth": "Jeton incorrect."
+    },
+    "abort": {
+      "already_configured": "Ce Bridge est déjà configuré.",
+      "reauth_successful": "Jeton mis à jour.",
+      "not_supported": "Ce produit n'est pas pris en charge."
+    }
+  },
+  "entity": {
+    "switch": {
+      "spatial": {
+        "name": "Mode spatial"
+      },
+      "night": {
+        "name": "Mode nuit"
+      },
+      "loudness": {
+        "name": "Loudness"
+      },
+      "room_eq": {
+        "name": "Calibration de la pièce"
+      },
+      "power_on_volume_last": {
+        "name": "Conserver le volume précédent"
+      }
+    },
+    "number": {
+      "max_volume": {
+        "name": "Volume maximum"
+      },
+      "power_on_volume": {
+        "name": "Volume au démarrage"
+      }
+    },
+    "sensor": {
+      "input_format": {
+        "name": "Format de l'entrée optique",
+        "state": {
+          "none": "Aucun signal",
+          "pcm": "PCM",
+          "ac3": "AC-3 multicanal",
+          "ac3_stereo": "AC-3 stéréo"
+        }
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      },
+      "boot_preset": {
+        "name": "Preset au démarrage"
+      },
+      "auto_preset_spdif": {
+        "name": "Preset pour Optique"
+      },
+      "auto_preset_aux1": {
+        "name": "Preset pour RCA 1"
+      },
+      "auto_preset_aux2": {
+        "name": "Preset pour RCA 2"
+      },
+      "auto_preset_usbc": {
+        "name": "Preset pour USB-C"
+      },
+      "auto_preset_stream": {
+        "name": "Preset pour Streaming"
+      }
+    }
+  }
+}
