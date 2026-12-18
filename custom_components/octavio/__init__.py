@@ -17,6 +17,7 @@ from .const import CONF_TOKEN, INFO_REFRESH_SECONDS
 from .coordinator import OctavioCoordinator
 
 PLATFORMS = [
+    Platform.BINARY_SENSOR,
     Platform.BUTTON,
     Platform.MEDIA_PLAYER,
     Platform.NUMBER,
