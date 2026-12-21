@@ -40,6 +40,11 @@ class OctavioEntity(CoordinatorEntity[OctavioCoordinator]):
         """Current value of this entity's key (None if unknown)."""
         return (self.coordinator.data or {}).get(self.key)
 
+    def localized(self, labels: dict[str, str]) -> str:
+        """Label in the language set in Home Assistant, English otherwise."""
+        language = (self.hass.config.language or "en").split("-")[0]
+        return labels.get(language, labels["en"])
+
     @property
     def is_standby(self) -> bool:
         return (self.coordinator.data or {}).get("power") == "standby"

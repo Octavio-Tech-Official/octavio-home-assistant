@@ -4,35 +4,35 @@
     "step": {
       "user": {
         "title": "Octavio",
-        "description": "IP address of the product (Bridge or StreamG2). The token is only needed if the installer enabled one.",
+        "description": "IP address of the product (Bridge or StreamG2). The password is only needed if the installer enabled one.",
         "data": {
           "host": "IP address",
           "port": "Port",
-          "token": "Token (optional)"
+          "token": "Password (optional)"
         }
       },
       "discovery_confirm": {
         "title": "Octavio",
-        "description": "Add {name} to Home Assistant? Enter the token only if the installer enabled one.",
+        "description": "Add {name} to Home Assistant? Enter the password only if the installer enabled one.",
         "data": {
-          "token": "Token (optional)"
+          "token": "Password (optional)"
         }
       },
       "reauth_confirm": {
         "title": "Octavio",
-        "description": "The token of this product has changed. Enter the new one.",
+        "description": "The password of this product has changed. Enter the new one.",
         "data": {
-          "token": "Token (optional)"
+          "token": "Password (optional)"
         }
       }
     },
     "error": {
       "cannot_connect": "Cannot reach the product. Check the address and that it is on the network.",
-      "invalid_auth": "Wrong token."
+      "invalid_auth": "Wrong password."
     },
     "abort": {
       "already_configured": "This product is already set up.",
-      "reauth_successful": "Token updated.",
+      "reauth_successful": "Password updated.",
       "not_supported": "This product is not supported."
     }
   },

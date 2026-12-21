@@ -12,11 +12,10 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import OctavioConfigEntry
-from .const import PRESET_IDS
+from .const import MODIFIED_LABELS, PRESET_CUSTOM, PRESET_IDS, SOURCE_LABELS
 from .entity import OctavioEntity
 
 SOURCE_STREAM = "stream"
-STREAM_NAME = "Streaming"
 
 BASE_FEATURES = (
     MediaPlayerEntityFeature.TURN_ON
@@ -83,11 +82,18 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
         mute = self._state.get("mute")
         return None if mute is None else mute == "on"
 
-    # Sources: the names printed on the device.
+    # Sources: the names printed on the device, in the language of Home Assistant.
+
+    def _source_name(self, source_id: str, default: str) -> str:
+        labels = SOURCE_LABELS.get(source_id)
+        return self.localized(labels) if labels else default
 
     @property
     def _sources(self) -> dict[str, str]:
-        return {s["id"]: s["name"] for s in self.coordinator.info.get("sources", [])}
+        return {
+            s["id"]: self._source_name(s["id"], s["name"])
+            for s in self.coordinator.info.get("sources", [])
+        }
 
     @property
     def source_list(self) -> list[str]:
@@ -99,7 +105,7 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
         if source is None:
             return None
         if source == SOURCE_STREAM:
-            return STREAM_NAME
+            return self._source_name(SOURCE_STREAM, "Streaming")
         return self._sources.get(source, source)
 
     async def async_select_source(self, source: str) -> None:
@@ -114,11 +120,17 @@ class OctavioMediaPlayer(OctavioEntity, MediaPlayerEntity):
     def sound_mode_list(self) -> list[str] | None:
         if not self.coordinator.has_key("preset"):
             return None
-        return [self.coordinator.preset_name(p) for p in PRESET_IDS]
+        modes = [self.coordinator.preset_name(p) for p in PRESET_IDS]
+        # Shown only while settings differ from the presets; choosing it does nothing.
+        if self._state.get("preset") == PRESET_CUSTOM:
+            modes.append(self.localized(MODIFIED_LABELS))
+        return modes
 
     @property
     def sound_mode(self) -> str | None:
         preset = self._state.get("preset")
+        if preset == PRESET_CUSTOM:
+            return self.localized(MODIFIED_LABELS)
         return self.coordinator.preset_name(preset) if preset in PRESET_IDS else None
 
     async def async_select_sound_mode(self, sound_mode: str) -> None:

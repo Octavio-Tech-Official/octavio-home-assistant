@@ -21,7 +21,7 @@ folder of your Home Assistant configuration, then restart.
 
 The Bridge is discovered automatically on the local network: open
 **Settings → Devices & services** and add it. You can also add it by IP
-address (port 8091). A token is only needed if the installer enabled one on
+address (port 8091). A password is only needed if the installer enabled one on
 the device.
 
 ## Entities

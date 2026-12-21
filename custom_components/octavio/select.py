@@ -11,6 +11,8 @@ from . import OctavioConfigEntry
 from .const import (
     AUTO_PRESET_SOURCES,
     DEFAULT_PRESET_ICON,
+    MODIFIED_LABELS,
+    PRESET_CUSTOM,
     PRESET_ICONS,
     PRESET_IDS,
     PRESET_NONE,
@@ -54,11 +56,16 @@ class OctavioPresetSelect(OctavioEntity, SelectEntity):
 
     @property
     def options(self) -> list[str]:
-        return [self.coordinator.preset_name(p) for p in PRESET_IDS]
+        options = [self.coordinator.preset_name(p) for p in PRESET_IDS]
+        # Shown only while settings differ from the presets; choosing it does nothing.
+        if self.key_value == PRESET_CUSTOM:
+            options.append(self.localized(MODIFIED_LABELS))
+        return options
 
     @property
     def current_option(self) -> str | None:
-        # "custom" (settings changed since the last preset load) has no option.
+        if self.key_value == PRESET_CUSTOM:
+            return self.localized(MODIFIED_LABELS)
         return self.coordinator.preset_name(self.key_value) if self.key_value in PRESET_IDS else None
 
     @property
@@ -86,8 +93,7 @@ class OctavioPresetSetting(OctavioEntity, SelectEntity):
 
     @property
     def _none_label(self) -> str:
-        language = (self.hass.config.language or "en").split("-")[0]
-        return NONE_LABELS.get(language, NONE_LABELS["en"])
+        return self.localized(NONE_LABELS)
 
     @property
     def options(self) -> list[str]:

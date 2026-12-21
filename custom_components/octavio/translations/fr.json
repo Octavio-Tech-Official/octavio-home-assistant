@@ -4,35 +4,35 @@
     "step": {
       "user": {
         "title": "Octavio",
-        "description": "Adresse IP du produit (Bridge ou StreamG2). Le jeton n'est nécessaire que si l'installateur en a activé un.",
+        "description": "Adresse IP du produit (Bridge ou StreamG2). Le mot de passe n'est nécessaire que si l'installateur en a activé un.",
         "data": {
           "host": "Adresse IP",
           "port": "Port",
-          "token": "Jeton (facultatif)"
+          "token": "Mot de passe (facultatif)"
         }
       },
       "discovery_confirm": {
         "title": "Octavio",
-        "description": "Ajouter {name} à Home Assistant ? Saisissez le jeton seulement si l'installateur en a activé un.",
+        "description": "Ajouter {name} à Home Assistant ? Saisissez le mot de passe seulement si l'installateur en a activé un.",
         "data": {
-          "token": "Jeton (facultatif)"
+          "token": "Mot de passe (facultatif)"
         }
       },
       "reauth_confirm": {
         "title": "Octavio",
-        "description": "Le jeton de ce produit a changé. Saisissez le nouveau.",
+        "description": "Le mot de passe de ce produit a changé. Saisissez le nouveau.",
         "data": {
-          "token": "Jeton (facultatif)"
+          "token": "Mot de passe (facultatif)"
         }
       }
     },
     "error": {
       "cannot_connect": "Impossible de joindre le produit. Vérifiez l'adresse et qu'il est bien sur le réseau.",
-      "invalid_auth": "Jeton incorrect."
+      "invalid_auth": "Mot de passe incorrect."
     },
     "abort": {
       "already_configured": "Ce produit est déjà configuré.",
-      "reauth_successful": "Jeton mis à jour.",
+      "reauth_successful": "Mot de passe mis à jour.",
       "not_supported": "Ce produit n'est pas pris en charge."
     }
   },
@@ -48,7 +48,7 @@
         "name": "Loudness"
       },
       "room_eq": {
-        "name": "Calibration de la pièce"
+        "name": "Calibration acoustique"
       },
       "power_on_volume_last": {
         "name": "Conserver le volume précédent"
