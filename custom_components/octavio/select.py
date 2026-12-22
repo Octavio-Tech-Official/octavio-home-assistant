@@ -1,10 +1,10 @@
-"""Selects: active preset, preset at power-up, preset per input."""
+"""Selects: active preset, preset at power-up, preset per input, spatial algorithm."""
 
 from __future__ import annotations
 
 from homeassistant.components.select import SelectEntity
 from homeassistant.const import EntityCategory
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import OctavioConfigEntry
@@ -46,7 +46,31 @@ async def async_setup_entry(
     entities += [
         OctavioPresetSetting(coordinator, key) for key in keys if coordinator.has_key(key)
     ]
+    if coordinator.has_key("spatial_algorithm"):
+        if _thx_available(coordinator):
+            entities.append(OctavioSpatialAlgorithmSelect(coordinator, "spatial_algorithm"))
+        else:
+            _add_when_thx_available(entry, coordinator, async_add_entities)
     async_add_entities(entities)
+
+
+def _thx_available(coordinator) -> bool:
+    return (coordinator.data or {}).get("thx_available") == "yes"
+
+
+def _add_when_thx_available(entry, coordinator, async_add_entities) -> None:
+    """THX can be enabled at any time: show the choice as soon as it is."""
+
+    added = False
+
+    @callback
+    def _check() -> None:
+        nonlocal added
+        if not added and _thx_available(coordinator):
+            added = True
+            async_add_entities([OctavioSpatialAlgorithmSelect(coordinator, "spatial_algorithm")])
+
+    entry.async_on_unload(coordinator.async_add_listener(_check))
 
 
 class OctavioPresetSelect(OctavioEntity, SelectEntity):
@@ -111,3 +135,23 @@ class OctavioPresetSetting(OctavioEntity, SelectEntity):
             if self.coordinator.preset_name(preset) == option:
                 value = preset
         await self.coordinator.command(self.key, value)
+
+
+class OctavioSpatialAlgorithmSelect(OctavioEntity, SelectEntity):
+    """Spatial engine of the active preset; THX only where the device allows it."""
+
+    _attr_translation_key = "spatial_algorithm"
+    _attr_icon = "mdi:surround-sound-7-1"
+    _attr_options = ["ircam", "thx"]
+
+    @property
+    def available(self) -> bool:
+        # Kept once shown; unavailable if THX is disabled again.
+        return super().available and _thx_available(self.coordinator)
+
+    @property
+    def current_option(self) -> str | None:
+        return self.key_value if self.key_value in self._attr_options else None
+
+    async def async_select_option(self, option: str) -> None:
+        await self.coordinator.command(self.key, option)

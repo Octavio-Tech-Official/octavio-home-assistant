@@ -94,6 +94,13 @@
       },
       "auto_preset_stream": {
         "name": "Preset pour Streaming"
+      },
+      "spatial_algorithm": {
+        "name": "Algorithme spatial",
+        "state": {
+          "ircam": "StereoToSpatial by IRCAM",
+          "thx": "THX Spatial Audio"
+        }
       }
     },
     "binary_sensor": {
